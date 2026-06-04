@@ -7,8 +7,9 @@
  */
 function canCastSpell(isSpellPrepared, hasScroll) {
   // TODO
+  return isSpellPrepared || hasScroll;
 }
-
+console.log(canCastSpell (true, true));
 /**
  * A creature is hidden from an observer if it is actively hiding
  * or if the observer is not aware of it.
@@ -18,7 +19,9 @@ function canCastSpell(isSpellPrepared, hasScroll) {
  */
 function isHidden(hiding, aware) {
   // TODO
+  return hiding || !aware;
 }
+console.log(isHidden (false, false));
 
 /**
  * A strike hits if the attack value is greater than or equal
@@ -29,8 +32,9 @@ function isHidden(hiding, aware) {
  */
 function doesStrikeHit(attack, ac) {
   // TODO
+  return attack >= ac;
 }
-
+console.log(doesStrikeHit (8, 30));
 /**
  * A strike is a critical hit if the attack value is at least
  * 10 greater than the target's armor class (AC).
@@ -40,8 +44,9 @@ function doesStrikeHit(attack, ac) {
  */
 function doesStrikeCrit(attack, ac) {
   // TODO
+  return attack >= ac + 10;
 }
-
+console.log(doesStrikeCrit (20, 30));
 /**
  * A creature can restore hit points (HP) by healing,
  * but its total HP cannot exceed its maximum HP.
@@ -52,7 +57,9 @@ function doesStrikeCrit(attack, ac) {
  */
 function heal(maxHp, currentHp, healAmount) {
   // TODO
+  return Math.min(maxHp, currentHp + healAmount);
 }
+console.log(heal (100, 50, 30));
 
 /**
  * When a character uses a skill they have proficiency in,
@@ -72,7 +79,16 @@ function heal(maxHp, currentHp, healAmount) {
  */
 function getProficiencyBonus(level, rank) {
   // TODO
+  const rankBonuses = {
+    "untrained": 0,
+    "trained": level + 2,
+    "expert": level + 4,
+    "master": level + 6,
+    "legendary": level + 8
+  };
+  return rankBonuses[rank] || 0;
 }
+console.log(getProficiencyBonus (5, "expert"));
 
 /**
  * A creature can get a bonus to its armor class (AC) by taking cover.
@@ -85,8 +101,16 @@ function getProficiencyBonus(level, rank) {
  * @returns {number} the cover bonus to AC
  */
 function getCoverBonus(behindObstacle, takingCover) {
-  // TODO
+  // TODO 
+  if (!behindObstacle) {
+    return 0;
+  } else if (takingCover) {
+    return 4;
+  } else {
+    return 2;
+  }
 }
+console.log(getCoverBonus (true, false));
 
 /**
  * A creature's current hit points (HP) is reduced by taking damage.
@@ -102,7 +126,13 @@ function getCoverBonus(behindObstacle, takingCover) {
  */
 function getRemainingHp(maxHp, currentHp, damage) {
   // TODO
+  if (damage >= 2 * maxHp) {
+    return -1; 
+  }
+  const remainingHp = currentHp - damage;
+  return remainingHp > 0 ? remainingHp : 0; 
 }
+console.log(getRemainingHp (100, 50, 30));
 
 /**
  * All creatures can see in bright light.
@@ -114,7 +144,15 @@ function getRemainingHp(maxHp, currentHp, damage) {
  */
 function canSee(light, vision) {
   // TODO
+  if (vision === "dark") {
+    return true; 
+  } else if (vision === "low-light") {
+    return light === "bright" || light === "dim"; 
+  } else {
+    return light === "bright"; 
+  }
 }
+console.log(canSee ("dim", "low-light"));
 
 /**
  * A strike deals damage if it hits, unless the strike is a critical hit,
@@ -128,4 +166,12 @@ function canSee(light, vision) {
  */
 function getStrikeDamage(attack, ac, damage) {
   // TODO
+  if (doesStrikeCrit(attack, ac)) {
+    return damage * 2;  
+  } else if (doesStrikeHit(attack, ac)) {
+      return damage; 
+    } else {
+    return 0; 
 }
+}
+console.log(getStrikeDamage (20, 30, 10));
